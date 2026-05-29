@@ -1,0 +1,27 @@
+const mongoose = require('mongoose');
+
+const priceHistorySchema = new mongoose.Schema(
+  {
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+      index: true
+    },
+    price: {
+      type: Number,
+      required: true,
+      min: 0
+    },
+    date: {
+      type: Date,
+      required: true,
+      default: Date.now
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+
+module.exports = mongoose.model('PriceHistory', priceHistorySchema);
